@@ -1,0 +1,37 @@
+/**
+ * @file main.c
+ * @brief {app_name} application main file
+ */
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "core.h"
+#include "utils.h"
+#include "logger.h"
+
+int main(int argc, char *argv[])
+{
+    (void)argc;
+    (void)argv;
+
+    /* Initialize logger */
+    logger_init(LOG_LEVEL_INFO);
+
+    LOGI("{app_name}", "Application started");
+
+    /* Initialize core module */
+    if (core_init() != 0) {
+        LOGE("{app_name}", "Failed to initialize core module");
+        return 1;
+    }
+
+    LOGI("{app_name}", "Core version: %s", core_get_version());
+
+    /* Add your application logic here */
+
+    LOGI("{app_name}", "Application finished");
+
+    return 0;
+}
